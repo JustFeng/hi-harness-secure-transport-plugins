@@ -1,6 +1,6 @@
 {
   "name": "@justfeng/hh-secure-transport",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Zero-dependency isomorphic E2EE transport layer (Ed25519 + X25519 + AES-256-GCM) for hi harness multi-device Direct and Zero-Knowledge Hub connections",
   "license": "Apache-2.0",
   "type": "module",
