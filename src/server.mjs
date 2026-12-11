@@ -117,16 +117,18 @@ export async function createSecureHost({
     return failuresByIp.delete(ip);
   }
 
-  function createPairInvite({ directUrl, relayUrl, certPin } = {}) {
+  function createPairInvite({ directUrl, relayUrl, certPin, hostName } = {}) {
     const t = now();
     // Immediately invalidate any previously issued pairing codes on re-issue.
     pairCodes.clear();
     const pairCode = toBase64Url(randomBytes(24));
     const expiresAt = t + PAIR_TTL_MS;
     pairCodes.set(pairCode, { expiresAt });
+    const cleanHostName = typeof hostName === 'string' ? hostName.trim().slice(0, 64) : '';
     return {
       v: 1,
       hostId: identity.id,
+      ...(cleanHostName ? { hostName: cleanHostName } : {}),
       hostSignPublic: identity.signPublic,
       hostDhPublic: identity.dhPublic,
       pairCode,
